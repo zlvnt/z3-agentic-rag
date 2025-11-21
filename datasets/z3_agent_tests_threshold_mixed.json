@@ -1,0 +1,514 @@
+{
+  "metadata": {
+    "domain": "ecommerce",
+    "version": "1.2_mixed_reformulation",
+    "created": "2025-11-18",
+    "total_queries": 29,
+    "description": "Mixed dataset: reformulated queries (when needed) + original queries (when not needed). Based on exp_a1 reformulation decisions. For testing Threshold 1.0 with reformulation benefit.",
+    "reformulation_source": "exp_a1 (agentic-rag)",
+    "reformulated_count": 19,
+    "original_count": 10
+  },
+  "test_cases": [
+    {
+      "id": "ecom_easy_001",
+      "query": "Bagaimana prosedur pengembalian barang yang rusak?",
+      "original_query": "Bagaimana cara return barang yang rusak?",
+      "reformulated_query": "Bagaimana prosedur pengembalian barang yang rusak?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "policy_returns.md"
+      ],
+      "category": "returns",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": "Untuk return barang rusak, buka 'Pesanan Saya', pilih transaksi, lalu klik 'Ajukan Return/Refund'. Upload minimal 3 foto bukti kerusakan dan tulis deskripsi detail. Penjual punya 2x24 jam untuk respond. Setelah disetujui, kirim balik barang dengan packaging original dan semua aksesoris.",
+      "why_added": "Most common customer query - critical functionality test"
+    },
+    {
+      "id": "ecom_easy_002",
+      "query": "Berapa lama batas waktu return untuk produk elektronik?",
+      "original_query": "Berapa lama batas waktu return untuk produk elektronik?",
+      "reformulated_query": "Berapa lama batas waktu return untuk produk elektronik?",
+      "needs_reformulation": false,
+      "expected_route": "docs",
+      "expected_docs": [
+        "policy_returns.md"
+      ],
+      "category": "returns",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Specific timeframe question - tests exact info retrieval"
+    },
+    {
+      "id": "ecom_easy_003",
+      "query": "Apakah produk custom bisa di-return?",
+      "original_query": "Apakah produk custom bisa di-return?",
+      "reformulated_query": "Apakah produk custom bisa di-return?",
+      "needs_reformulation": false,
+      "expected_route": "docs",
+      "expected_docs": [
+        "policy_returns.md"
+      ],
+      "category": "returns",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Tests understanding of exceptions in return policy"
+    },
+    {
+      "id": "ecom_easy_004",
+      "query": "Berapa lama refund cair ke rekening bank?",
+      "original_query": "Berapa lama refund cair ke rekening bank?",
+      "reformulated_query": "Berapa lama refund cair ke rekening bank?",
+      "needs_reformulation": false,
+      "expected_route": "docs",
+      "expected_docs": [
+        "policy_returns.md"
+      ],
+      "category": "returns",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Common timeframe question for refund process"
+    },
+    {
+      "id": "ecom_easy_005",
+      "query": "Berapa nomor customer service Tokopedia?",
+      "original_query": "Nomor customer service TokoPedia berapa?",
+      "reformulated_query": "Berapa nomor customer service Tokopedia?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "contact_escalation.md"
+      ],
+      "category": "contact",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": "Nomor call center TokoPedia adalah 1500-600 yang beroperasi 24/7. Anda bisa mengikuti panduan IVR atau tekan 0 untuk langsung berbicara dengan agent.",
+      "why_added": "Critical contact info - must be accurate"
+    },
+    {
+      "id": "ecom_easy_006",
+      "query": "Jam operasional live chat TokoPedia?",
+      "original_query": "Jam operasional live chat TokoPedia?",
+      "reformulated_query": "Jam operasional live chat TokoPedia?",
+      "needs_reformulation": false,
+      "expected_route": "docs",
+      "expected_docs": [
+        "contact_escalation.md"
+      ],
+      "category": "contact",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Tests specific operational hours retrieval"
+    },
+    {
+      "id": "ecom_easy_007",
+      "query": "Mengapa kode OTP tidak saya terima di nomor telepon saya?",
+      "original_query": "Kenapa OTP tidak masuk ke HP saya?",
+      "reformulated_query": "Mengapa kode OTP tidak saya terima di nomor telepon saya?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "troubleshooting_guide.md"
+      ],
+      "category": "account",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Common technical issue - tests troubleshooting retrieval"
+    },
+    {
+      "id": "ecom_easy_008",
+      "query": "Mengapa status pembayaran saya masih menunggu pembayaran setelah saya melakukan pembayaran?",
+      "original_query": "Sudah bayar tapi status masih menunggu pembayaran, kenapa?",
+      "reformulated_query": "Mengapa status pembayaran saya masih menunggu pembayaran setelah saya melakukan pembayaran?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "troubleshooting_guide.md"
+      ],
+      "category": "payment",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Frequent payment verification issue"
+    },
+    {
+      "id": "ecom_easy_009",
+      "query": "Bagaimana cara mengetahui status pengiriman paket yang belum sampai setelah 10 hari?",
+      "original_query": "Paket sudah 10 hari belum sampai, harus gimana?",
+      "reformulated_query": "Bagaimana cara mengetahui status pengiriman paket yang belum sampai setelah 10 hari?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "troubleshooting_guide.md"
+      ],
+      "category": "shipping",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Tests timeline-based escalation procedure"
+    },
+    {
+      "id": "ecom_easy_010",
+      "query": "Apa itu produk Pre-Order?",
+      "original_query": "Apa itu produk Pre-Order?",
+      "reformulated_query": "Apa itu produk Pre-Order?",
+      "needs_reformulation": false,
+      "expected_route": "docs",
+      "expected_docs": [
+        "product_faq.md"
+      ],
+      "category": "product",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Basic product terminology understanding"
+    },
+    {
+      "id": "ecom_easy_011",
+      "query": "Apakah transaksi di TokoPedia aman?",
+      "original_query": "Apakah transaksi di TokoPedia aman?",
+      "reformulated_query": "Apakah transaksi di TokoPedia aman?",
+      "needs_reformulation": false,
+      "expected_route": "docs",
+      "expected_docs": [
+        "product_faq.md"
+      ],
+      "category": "product",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Security assurance question"
+    },
+    {
+      "id": "ecom_easy_012",
+      "query": "Berapa lama batas waktu bayar setelah checkout?",
+      "original_query": "Berapa lama batas waktu bayar setelah checkout?",
+      "reformulated_query": "Berapa lama batas waktu bayar setelah checkout?",
+      "needs_reformulation": false,
+      "expected_route": "docs",
+      "expected_docs": [
+        "product_faq.md"
+      ],
+      "category": "payment",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Payment deadline clarity"
+    },
+    {
+      "id": "ecom_easy_013",
+      "query": "Bagaimana cara mengatasi aplikasi yang sering mengalami crash?",
+      "original_query": "Aplikasi sering crash, solusinya apa?",
+      "reformulated_query": "Bagaimana cara mengatasi aplikasi yang sering mengalami crash?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "troubleshooting_guide.md"
+      ],
+      "category": "technical",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Technical troubleshooting steps"
+    },
+    {
+      "id": "ecom_easy_014",
+      "query": "Apa email customer service Tokopedia?",
+      "original_query": "Email CS TokoPedia apa ya?",
+      "reformulated_query": "Apa email customer service Tokopedia?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "contact_escalation.md"
+      ],
+      "category": "contact",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Contact information retrieval"
+    },
+    {
+      "id": "ecom_easy_015",
+      "query": "Apakah ongkir di-refund kalau return?",
+      "original_query": "Apakah ongkir di-refund kalau return?",
+      "reformulated_query": "Apakah ongkir di-refund kalau return?",
+      "needs_reformulation": false,
+      "expected_route": "docs",
+      "expected_docs": [
+        "policy_returns.md"
+      ],
+      "category": "returns",
+      "difficulty": "easy",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Clarification on refund coverage"
+    },
+    {
+      "id": "ecom_medium_001",
+      "query": "Bagaimana prosedur return barang jika penjual tidak merespon setelah 3 hari?",
+      "original_query": "Saya mau return barang tapi penjual tidak respon sudah 3 hari, bagaimana?",
+      "reformulated_query": "Bagaimana prosedur return barang jika penjual tidak merespon setelah 3 hari?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "policy_returns.md",
+        "contact_escalation.md"
+      ],
+      "category": "returns",
+      "difficulty": "medium",
+      "edge_case_type": "none",
+      "requires_multi_doc": true,
+      "golden_answer": "Penjual punya 2x24 jam untuk respond. Jika tidak respond dalam waktu tersebut, return akan otomatis disetujui. Jika penjual menolak return yang valid, Anda bisa ajukan banding dengan klik 'Minta Bantuan TokoPedia' dan tim mediasi akan review dalam 2x24 jam.",
+      "why_added": "Tests multi-doc synthesis and escalation flow"
+    },
+    {
+      "id": "ecom_medium_002",
+      "query": "Kapan dana dikembalikan jika pembayaran sudah terpotong namun pesanan gagal?",
+      "original_query": "Bayar sudah terpotong tapi pesanan gagal, uangnya kapan balik?",
+      "reformulated_query": "Kapan dana dikembalikan jika pembayaran sudah terpotong namun pesanan gagal?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "troubleshooting_guide.md",
+        "policy_returns.md"
+      ],
+      "category": "payment",
+      "difficulty": "medium",
+      "edge_case_type": "none",
+      "requires_multi_doc": true,
+      "golden_answer": "Jangan bayar ulang. Cek status pesanan dalam 1x24 jam. Saldo akan auto-refund dalam 3-7 hari kerja ke rekening Anda. Jika lebih dari 7 hari, kirim bukti mutasi rekening ke CS untuk diproses lebih lanjut.",
+      "why_added": "Payment issue requiring refund knowledge"
+    },
+    {
+      "id": "ecom_medium_003",
+      "query": "Apakah masih bisa mengajukan komplain untuk paket yang diterima rusak setelah pesanan dikonfirmasi?",
+      "original_query": "Paket diterima rusak, tapi sudah saya klik terima pesanan. Masih bisa komplain?",
+      "reformulated_query": "Apakah masih bisa mengajukan komplain untuk paket yang diterima rusak setelah pesanan dikonfirmasi?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "troubleshooting_guide.md",
+        "policy_returns.md"
+      ],
+      "category": "shipping",
+      "difficulty": "medium",
+      "edge_case_type": "none",
+      "requires_multi_doc": true,
+      "golden_answer": null,
+      "why_added": "Tests policy understanding with complicating factor"
+    },
+    {
+      "id": "ecom_medium_004",
+      "query": "Apa yang harus saya lakukan jika akun saya diretas dan ada transaksi mencurigakan?",
+      "original_query": "Akun saya ter-hack dan ada transaksi mencurigakan, langkah apa yang harus dilakukan?",
+      "reformulated_query": "Apa yang harus saya lakukan jika akun saya diretas dan ada transaksi mencurigakan?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "troubleshooting_guide.md",
+        "contact_escalation.md"
+      ],
+      "category": "account",
+      "difficulty": "medium",
+      "edge_case_type": "none",
+      "requires_multi_doc": true,
+      "golden_answer": "SEGERA hubungi CS via 1500-600 dan screenshot semua bukti aktivitas mencurigakan. Ubah password email yang terhubung dengan akun TokoPedia. Tim Fraud akan diaktivasi untuk investigasi dengan response time 6-12 jam. Aktifkan verifikasi 2 langkah setelah akun dipulihkan.",
+      "why_added": "Security emergency - critical response path"
+    },
+    {
+      "id": "ecom_medium_005",
+      "query": "Bagaimana proses penukaran ukuran baju yang sudah dibeli?",
+      "original_query": "Mau tukar ukuran baju yang sudah dibeli, prosesnya bagaimana?",
+      "reformulated_query": "Bagaimana proses penukaran ukuran baju yang sudah dibeli?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "policy_returns.md"
+      ],
+      "category": "returns",
+      "difficulty": "medium",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Exchange scenario - not straightforward return"
+    },
+    {
+      "id": "ecom_medium_006",
+      "query": "Apakah pembelian paket bundle dapat dikembalikan sebagian atau seluruhnya?",
+      "original_query": "Saya beli paket bundle, bisa return salah satu item saja atau harus semua?",
+      "reformulated_query": "Apakah pembelian paket bundle dapat dikembalikan sebagian atau seluruhnya?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "policy_returns.md"
+      ],
+      "category": "returns",
+      "difficulty": "medium",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Special case - bundle product return rules"
+    },
+    {
+      "id": "ecom_medium_007",
+      "query": "Response time CS berapa lama untuk kasus yang high priority?",
+      "original_query": "Response time CS berapa lama untuk kasus yang high priority?",
+      "reformulated_query": "Response time CS berapa lama untuk kasus yang high priority?",
+      "needs_reformulation": false,
+      "expected_route": "docs",
+      "expected_docs": [
+        "contact_escalation.md"
+      ],
+      "category": "contact",
+      "difficulty": "medium",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "SLA understanding for priority cases"
+    },
+    {
+      "id": "ecom_medium_008",
+      "query": "Mengapa voucher tidak dapat digunakan padahal belum melewati tanggal kedaluwarsa?",
+      "original_query": "Voucher tidak bisa dipakai padahal belum expired, kenapa ya?",
+      "reformulated_query": "Mengapa voucher tidak dapat digunakan padahal belum melewati tanggal kedaluwarsa?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "product_faq.md"
+      ],
+      "category": "payment",
+      "difficulty": "medium",
+      "edge_case_type": "none",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Common confusion about voucher terms"
+    },
+    {
+      "id": "ecom_hard_001",
+      "query": "Apa hak pembeli jika barang sampai rusak dan seller menolak return dengan alasan custom order, padahal tidak ada informasi tersebut di listing produk?",
+      "original_query": "Barang sampai rusak, seller bilang ini custom order jadi tidak bisa return. Tapi di listing tidak ada informasi itu sama sekali. Apa hak saya sebagai pembeli?",
+      "reformulated_query": "Apa hak pembeli jika barang sampai rusak dan seller menolak return dengan alasan custom order, padahal tidak ada informasi tersebut di listing produk?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "policy_returns.md",
+        "product_faq.md"
+      ],
+      "category": "returns",
+      "difficulty": "hard",
+      "edge_case_type": "none",
+      "requires_multi_doc": true,
+      "golden_answer": "Meskipun produk custom order, jika informasi tersebut tidak dicantumkan di listing, ini dianggap sebagai produk 'tidak sesuai deskripsi'. Anda berhak mengajukan return dengan menyertakan bukti screenshot listing. Tim mediasi sengketa akan review case Anda dan memastikan hak pembeli terlindungi sesuai kebijakan platform. Klaim Anda valid karena seller tidak transparan di awal.",
+      "why_added": "Complex reasoning about policy exceptions and buyer protection"
+    },
+    {
+      "id": "ecom_hard_002",
+      "query": "Bagaimana prosedur eskalasi masalah refund yang tidak diproses penjual setelah menghubungi customer service?",
+      "original_query": "Saya sudah eskalasi masalah ke CS biasa tapi tidak ada solusi setelah 5 hari. Penjual tetap tidak mau proses refund padahal barang tidak dikirim. Langkah terakhir saya apa? Apakah bisa langsung ke tim legal atau ada jalur lain?",
+      "reformulated_query": "Bagaimana prosedur eskalasi masalah refund yang tidak diproses penjual setelah menghubungi customer service?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "contact_escalation.md",
+        "policy_returns.md"
+      ],
+      "category": "contact",
+      "difficulty": "hard",
+      "edge_case_type": "none",
+      "requires_multi_doc": true,
+      "golden_answer": "Untuk kasus 'produk tidak dikirim', Anda berhak mendapat 100% refund. Eskalasi ke Tim Mediasi Sengketa yang akan auto-assign mediator dalam 24 jam dan keputusan final dalam 3-5 hari kerja. Tim Legal tidak melayani user langsung dan hanya untuk kasus ke ranah hukum. Pastikan Anda sudah coba Level 2 (CS reguler) sebelum eskalasi ke Level 3 (Tim Mediasi). Gunakan kode 'PRIORITY-ESC' saat menghubungi untuk case urgent.",
+      "why_added": "Multi-level escalation path with policy reasoning"
+    },
+    {
+      "id": "ecom_edge_001",
+      "query": "Bagaimana cara melakukan retur barang yang rusak?",
+      "original_query": "gmna cra retrn brng yg rusk?",
+      "reformulated_query": "Bagaimana cara melakukan retur barang yang rusak?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "policy_returns.md"
+      ],
+      "category": "returns",
+      "difficulty": "easy",
+      "edge_case_type": "typo",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Tests robustness with heavy typos and abbreviations"
+    },
+    {
+      "id": "ecom_edge_002",
+      "query": "Bagaimana cara menghubungi customer service?",
+      "original_query": "cs ny gmn kontk ny",
+      "reformulated_query": "Bagaimana cara menghubungi customer service?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "contact_escalation.md"
+      ],
+      "category": "contact",
+      "difficulty": "easy",
+      "edge_case_type": "typo",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Extreme abbreviation and typos"
+    },
+    {
+      "id": "ecom_edge_003",
+      "query": "Bagaimana prosedur komplain produk dan informasi promo yang tersedia?",
+      "original_query": "Saya mau komplain produk tapi juga mau tanya promo",
+      "reformulated_query": "Bagaimana prosedur komplain produk dan informasi promo yang tersedia?",
+      "needs_reformulation": true,
+      "expected_route": "docs",
+      "expected_docs": [
+        "policy_returns.md",
+        "product_faq.md"
+      ],
+      "category": "product",
+      "difficulty": "medium",
+      "edge_case_type": "multi_intent",
+      "requires_multi_doc": true,
+      "golden_answer": null,
+      "why_added": "Multiple intents in one query - tests routing"
+    },
+    {
+      "id": "ecom_edge_004",
+      "query": "Refund atau ganti barang?",
+      "original_query": "Refund atau ganti barang?",
+      "reformulated_query": "Refund atau ganti barang?",
+      "needs_reformulation": false,
+      "expected_route": "docs",
+      "expected_docs": [
+        "policy_returns.md"
+      ],
+      "category": "returns",
+      "difficulty": "easy",
+      "edge_case_type": "ambiguous",
+      "requires_multi_doc": false,
+      "golden_answer": null,
+      "why_added": "Ambiguous - asking or choosing? Tests clarification"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+# Threshold 1.0 + Reformulation Test
+#
+# Background:
+# - Combines REFORMULATION benefit (from exp_a1) + THRESHOLD 1.0 filtering
+# - Dataset: Mixed queries (reformulated when needed, original otherwise)
+# - Testing optimal config: Reformulation + BGE reranker score filtering
+#
+# Expected: Best of both worlds
+# - Quality boost from reformulation (+20pp from exp_a1)
+# - Efficiency boost from threshold 1.0 (63% fewer chunks)
+
+domain_name: z3_agent_threshold_mixed
+
+knowledge_base_dir: docs/
+vector_store_dir: data/vector_stores/z3_agent_exp6/
+golden_dataset: datasets/z3_agent_tests_threshold_mixed.json
+
+personality_config_path: content/reply_config1.json
+supervisor_prompt_path: content/supervisor-prompt.txt
+
+# Embedding: MPNet (optimal from Phase 6-8)
+embedding_model: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+
+llm_model: gemini-2.0-flash
+llm_temperature: 0.7
+
+# Base RAG parameters (optimal from Phase 6-8)
+chunk_size: 500
+chunk_overlap: 50
+
+# THRESHOLD FOR RERANKER SCORES (not word overlap!)
+# Range: -10 to +10 (BGE reranker scores)
+relevance_threshold: 1.0
+
+# Reranker parameters (Phase 9A)
+retrieval_k: 7
+use_reranker: true
+reranker_model: BAAI/bge-reranker-base
+reranker_top_k: 3
+reranker_use_fp16: true
+
+# Notes:
+# - Dataset includes 19 reformulated queries + 10 original queries (29 total)
+# - Reformulation decisions based on exp_a1 (agentic-rag analysis)
+# - This is the TRUE intended test: Reformulation + Threshold 1.0
+# - Compare with:
+#   - exp_a1: Reformulation + threshold 0.3 (word overlap)
+#   - threshold_1.0: No reformulation + threshold 1.0 (reranker score)

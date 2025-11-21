@@ -1,0 +1,25 @@
+# Core dependencies
+pandas
+numpy
+pyyaml
+python-dotenv
+
+# Gemini API
+google-genai==1.20.0
+
+# LangChain for RAG
+langchain==0.3.25
+langchain-core==0.3.64
+langchain-community==0.3.24
+langchain-text-splitters==0.3.8
+langchain-huggingface
+
+# Vector search
+faiss-cpu==1.11.0
+
+# Embeddings
+sentence-transformers
+
+# Utilities
+pydantic==2.11.7
+pydantic-settings==2.10.1

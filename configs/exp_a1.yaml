@@ -1,0 +1,31 @@
+# Agentic RAG Experiment A1
+# Agent with analysis + reformulation, using Exp9a1 as base retriever
+
+# Experiment metadata
+experiment_name: "exp_a1"
+description: "Agentic RAG with query analysis and reformulation"
+version: "1.0"
+
+# Gemini API settings
+gemini_api_key: null  # Set via environment variable GEMINI_API_KEY or override here
+gemini_model: "gemini-2.0-flash"
+
+# Agent settings
+prompt_template_path: "prompts/agent_prompt.txt"
+temperature: 0.3
+
+# Base RAG settings (Exp9a1 config)
+base_rag_domain: "z3_agent"  # Use existing z3_agent config
+base_rag_config_path: null   # Auto-detect from domain
+
+# Retrieval settings
+enable_retrieval: true  # Set false untuk test agent reasoning saja
+
+# Dataset settings
+support_dataset_path: "datasets/z3_agent_tests.json"
+nonsupport_dataset_path: "datasets/greeting_dataset.json"
+
+# Output settings
+output_dir: "results/exp_a1"
+save_detailed_results: true
+save_reasoning_csv: true  # Export reasoning untuk manual evaluation

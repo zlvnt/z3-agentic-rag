@@ -1,0 +1,42 @@
+# Threshold Calibration: Test threshold = 1.0 for BGE reranker scores
+#
+# Background:
+# - Previous config used threshold=0.3 for WORD OVERLAP (0-1 range)
+# - Now using threshold for BGE RERANKER SCORES (-10 to +10 range)
+# - Testing threshold = 1.0 as balanced starting point
+#
+# Expected: Better semantic filtering, handles paraphrasing/synonyms
+
+domain_name: z3_agent_threshold_1.0
+
+knowledge_base_dir: docs/
+vector_store_dir: data/vector_stores/z3_agent_exp6/
+golden_dataset: datasets/z3_agent_tests_retrieval_only.json
+
+personality_config_path: content/reply_config1.json
+supervisor_prompt_path: content/supervisor-prompt.txt
+
+# Embedding: MPNet
+embedding_model: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+
+llm_model: gemini-2.0-flash
+llm_temperature: 0.7
+
+# Base RAG parameters
+chunk_size: 500
+chunk_overlap: 50
+
+# THRESHOLD FOR RERANKER SCORES (not word overlap!)
+relevance_threshold: 1.0
+
+# Reranker parameters
+retrieval_k: 7
+use_reranker: true
+reranker_model: BAAI/bge-reranker-base
+reranker_top_k: 3
+reranker_use_fp16: true
+
+# Notes:
+# - Threshold 1.0 = keep chunks with BGE score >= 1.0
+# - Adaptive fallback in rag.py handles low-score cases
+# - Compare with z3_agent.yaml (threshold=0.3 word overlap)
