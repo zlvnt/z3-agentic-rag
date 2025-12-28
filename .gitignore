@@ -52,3 +52,4 @@ models/
 CONTEXT_FOR_NEXT_SESSION.md
 docs/
 prompts/
+z3-agent-context/

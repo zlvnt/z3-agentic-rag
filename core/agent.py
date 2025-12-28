@@ -20,7 +20,7 @@ class AgenticRAG:
     def __init__(
         self,
         api_key: str,
-        model_name: str = "gemini-2.0-flash",
+        model_name: str = "gemini-2.5-flash",
         prompt_template_path: str = "prompts/agent_prompt.txt",
         temperature: float = 0.3
     ):
